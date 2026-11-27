@@ -1,0 +1,27 @@
+# Build artifacts & local environments
+.venv/
+__pycache__/
+*.pyc
+target/
+build/
+dist/
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.log
+
+# Scratch audio & model weights (never commit)
+*.wav
+*.flac
+*.mp3
+*.aiff
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+models/
+.work/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

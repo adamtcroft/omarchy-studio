@@ -1,0 +1,30 @@
+# Maintainer: Joshua Warren <816217+joshuaswarren@users.noreply.github.com>
+#
+# Promotion template for omacom/omarchy-pkgs (mirrors omarchy-mac-ml).
+# Keep aligned with omacom/omarchy-pkgs conventions until v0.1 gates pass.
+
+pkgname=omarchy-studio
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Low-latency pro audio tuning, curated native studio stack, and on-device agentic studio tools for Omarchy'
+arch=('x86_64' 'aarch64')
+url='https://github.com/joshuaswarren/omarchy-studio'
+license=('MIT')
+depends=(
+  'pipewire'
+  'pipewire-jack'
+  'pipewire-alsa'
+  'wireplumber'
+  'realtime-privileges'
+  'rtirq'
+  'qpwgraph'
+  'lsp-plugins-clap'
+  'lsp-plugins-lv2'
+)
+optdepends=(
+  'ardour: open-source native DAW'
+  'alsa-scarlett-gui: Focusrite Scarlett hardware control panel'
+  'oscmix: RME class-compliant hardware mixer control'
+  'coppwr: low-level PipeWire graph inspector'
+  'omarchy-wine-audio: isolated pinned Wine runtime for x86_64 Windows VST plugins'
+)
