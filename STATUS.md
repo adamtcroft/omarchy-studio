@@ -25,3 +25,9 @@
 1. Pick **Issue #1** (OS foundation script + `audio-rt.slice`/`studio-ai.slice` + `rtcqs` automation) and **Issue #2** (reproducible RTL/`cyclictest`/soak benchmark harness) in parallel with **Issue #5** (`omarchy-studio-ear` PipeWire tap + Rust LUFS/spectral/masking engine).
 2. Run initial baseline measurements before applying RT tuning so every receipt has a clean matched before/after pair.
 3. Update this file and link receipt paths in `receipts/` before ending the session.
+
+## Roadmap review in progress
+
+Captured feedback in [Roadmap review notes](docs/ROADMAP-REVIEW.md), covering VST scope, update safety, native Linux plugin partnerships and licensing, CLAP adoption and migration, an out-of-the-box audio suite, and a simpler default audio setup with Studio controls, interface compatibility, and built-in loopback. The notes also cover MCP support, prompt-to-plugin development, DAW priorities, vendor support, film and TV interchange, and the studio’s intended audience. Verified the open v0.1 milestone issues with `gh issue list --milestone "v0.1 — OS Benchmarks + Agentic Studio Splash"`.
+
+Next review step is to continue through the roadmap and record proposed changes before revising the product decisions.
