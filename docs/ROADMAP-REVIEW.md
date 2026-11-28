@@ -5,7 +5,7 @@
 - Shorten “legacy VST coverage” to “VST coverage” in the roadmap introduction. Leave VST2 support out of Omarchy Studio’s scope.
 - Reconsider the Wine/yabridge architecture. The long-term goal is to attract enough musicians and producers that plugin vendors see a reason to ship and maintain native Linux builds. LV2 is one format to consider, alongside CLAP and native Linux VST3.
 - Keep filesystem snapshots and rollback. Studios have historically put off macOS and Windows updates because an update could break software they already paid for. A bootable snapshot gives them a way back to a working setup and makes regular updates easier to adopt.
-- Make stable updates the goal and preserve compatibility where practical. For older software, explore ways to carry projects and sounds forward, such as exporting tracks or stems. Where a native replacement can do the job as well or better, give studios a path to adopt it.
+- Make stable updates the goal and preserve compatibility where practical. For older software, explore ways to carry projects and sounds forward. Where a native replacement software can do the job as well or better, give studios a path to adopt it.
 
 ## Building a native Linux plugin ecosystem
 
