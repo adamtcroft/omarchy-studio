@@ -24,6 +24,12 @@
 | **Track B — Agentic Studio** | `omarchy-studio-ear` PipeWire tap + deterministic Rust DSP meters, `omarchy-audio-mcp`, Cmajor/Faust prompt-to-CLAP | Ready to start | Issue #5 (`omarchy-studio-ear` tap + Rust DSP telemetry) & Issue #6 (`omarchy-audio-mcp`) |
 | **Track C — Native Plugin Bundle & Outreach** | Day-one bundle of free/open-source plugins as hard dependencies, short list of inexpensive native picks, plugin-maker and The Audio Programmer community outreach | Ready to start | Issue #8 (native plugin bundle + plugin-maker outreach) |
 
+## In Progress (w7T, 2026-12-02)
+- `akai-fire/` + `packaging/omarchy-akai-fire/`: open Linux support for the Akai
+  Fire controller (RGB pads, button LEDs, 128x64 OLED, touch encoders) over
+  ALSA rawmidi, zero third-party deps. PR #16 `akai-fire-support`; 31 unit
+  tests pass. Live-hardware proof pending device enumeration on the lab host.
+
 ## Exact Next Step for the Next Session
 1. Land `omarchy-studio-base` (bundle + drop-ins + Hyprland rules) and `omarchy-studio-bench` (RTL/`cyclictest`/soak harness) — check which conditional bundle plugins build on `aarch64` before promoting them from `optdepends` to `depends`.
 2. Repeat the Volt loopback on macOS with the same cable for gate A2.2, and re-test the USB buffer rule on a second interface and an `x86_64` host. Gate A2.3 (< 6.5 ms at 64) is not reachable on this host: ~3.3 to 4.9 ms sits outside the buffers even on raw ALSA.
