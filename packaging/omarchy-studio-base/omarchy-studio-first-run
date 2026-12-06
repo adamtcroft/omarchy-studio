@@ -1,8 +1,37 @@
 #!/usr/bin/env bash
-# omarchy-studio-first-run: seed studio audio defaults once per user.
-# Idempotent — a marker file short-circuits, and existing user config
-# always wins: nothing is ever overwritten.
 set -euo pipefail
+
+##############################################################################
+# Hyprland Lua include
+#
+# Add the include even for users whose audio settings were seeded by an
+# earlier release. The package owns the rules so upgrades replace them.
+##############################################################################
+
+hypr_dir="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
+hypr_lua="$hypr_dir/hyprland.lua"
+rules_lua="/usr/share/omarchy-studio/hypr/plugin-floats.lua"
+if [ -f "$hypr_lua" ] && ! grep -Fq "$rules_lua" "$hypr_lua"; then
+  cat >> "$hypr_lua" <<'EOF'
+
+-- Omarchy Studio window rules
+do
+  local path = "/usr/share/omarchy-studio/hypr/plugin-floats.lua"
+  local file = io.open(path, "r")
+  if file then
+    file:close()
+    dofile(path)
+  end
+end
+EOF
+fi
+
+##############################################################################
+# First-run audio defaults
+#
+# Create profiles for users setting up a DAW for the first time. The marker
+# avoids repeating setup and existing profiles keep their own preferences.
+##############################################################################
 
 marker="$HOME/.config/omarchy-studio/.seeded"
 [ -f "$marker" ] && exit 0
@@ -10,6 +39,7 @@ marker="$HOME/.config/omarchy-studio/.seeded"
 # REAPER: preselect the JACK backend (pipewire-jack) so the user never
 # sees the ALSA/JACK/PulseAudio chooser on first launch.
 # linux_audio_mode: 1=ALSA, 2=JACK, 3=PulseAudio.
+# autoclosetrackwnds=0 lets routing windows stay open as the pointer moves into them.
 reaper_ini="$HOME/.config/REAPER/reaper.ini"
 if [ ! -f "$reaper_ini" ]; then
   mkdir -p "$(dirname "$reaper_ini")"
@@ -18,6 +48,7 @@ if [ ! -f "$reaper_ini" ]; then
 linux_audio_mode=2
 linux_audio_srate=48000
 linux_audio_bsize=64
+autoclosetrackwnds=0
 EOF
 fi
 
@@ -39,11 +70,14 @@ if [ ! -f "$ardour_cfg_dir/config" ]; then
 EOF
 fi
 
-# Hyprland: make the plugin float rules visible. Drop the rules file
-# into ~/.config/hypr so any wildcard source picks it up, and append an
-# explicit source line to hyprland.conf when it is not already there.
-hypr_dir="$HOME/.config/hypr"
-if [ -d "$hypr_dir" ]; then
+##############################################################################
+# Legacy Hyprland include
+#
+# Keep Studio's original activation path for installations that still use
+# hyprland.conf as their main configuration.
+##############################################################################
+
+if [ ! -f "$hypr_lua" ] && [ -d "$hypr_dir" ]; then
   install -Dm644 /usr/share/omarchy-studio/hypr/plugin-floats.conf \
     "$hypr_dir/omarchy-studio.conf" 2>/dev/null || true
   hypr_conf="$hypr_dir/hyprland.conf"
