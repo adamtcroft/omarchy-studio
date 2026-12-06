@@ -5,7 +5,7 @@
 
 pkgname=omarchy-studio-base
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Day-one native studio setup for Omarchy: PipeWire-JACK, DAW defaults, Hyprland plugin rules, and the native plugin bundle'
 arch=('x86_64' 'aarch64')
 url='https://github.com/joshuaswarren/omarchy-studio'
@@ -54,8 +54,10 @@ source=(
   'omarchy-studio-first-run'
   'omarchy-studio-first-run.service'
   'plugin-floats.conf'
+  'plugin-floats.lua'
 )
 sha256sums=(
+  'SKIP'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -84,4 +86,6 @@ package() {
   # Hyprland window rules: float plugin/editor windows.
   install -Dm644 "$srcdir/plugin-floats.conf" \
     "$pkgdir/usr/share/omarchy-studio/hypr/plugin-floats.conf"
+  install -Dm644 "$srcdir/plugin-floats.lua" \
+    "$pkgdir/usr/share/omarchy-studio/hypr/plugin-floats.lua"
 }

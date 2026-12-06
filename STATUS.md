@@ -1,6 +1,7 @@
 # Project Status & Session Handoff
 
-**Last updated:** 2026-12-02  
+**Last updated:** 2026-12-06
+
 **Current Milestone:** `v0.1 — Day-One Studio + Benchmarks + Trimmed Agentic Track`  
 **Repo:** https://github.com/joshuaswarren/omarchy-studio  
 **Distribution state:** Standalone under `joshuaswarren/` (not yet promoted to `omacom/omarchy-pkgs`).
@@ -29,6 +30,22 @@
   Fire controller (RGB pads, button LEDs, 128x64 OLED, touch encoders) over
   ALSA rawmidi, zero third-party deps. PR #16 `akai-fire-support`; 31 unit
   tests pass. Live-hardware proof pending device enumeration on the lab host.
+
+## REAPER routing default (local branch)
+
+The first-run setup now writes `autoclosetrackwnds=0` when it creates a REAPER profile. `bash -n` passed. Tests with temporary home directories confirmed the new preference alongside the JACK defaults, byte-for-byte preservation of an existing profile, and no setup after the marker is present.
+
+Next for issue #3 is to launch REAPER from a fresh Studio profile on stock Omarchy and confirm that the mixer Routing window stays open while the pointer crosses from the mixer button into it.
+
+## Studio's Hyprland Lua rules (local branch)
+
+The base package now includes Lua rules for REAPER, Ardour, and the existing standalone plugin hosts. Studio's user service adds one guarded include to `hyprland.lua`, including for accounts that already ran audio setup. The package owns the Lua rules file. The include skips it if it is absent.
+
+`makepkg --nodeps` built `omarchy-studio-base-0.1.0-4-x86_64.pkg.tar.zst`. Running the packaged setup twice in fresh and previously seeded profiles added the include once per account and preserved the existing profile's preferences. `bash -n`, `luac -p`, `Hyprland --verify-config`, and `hyprctl configerrors` passed for the Lua setup.
+
+On an Intel NUC NUC10i5FNK with Omarchy 4.6.0-1 and Hyprland 0.57.2, the packaged rules were active in a nested session. REAPER 7.86 over XWayland kept the project tiled and ReaEQ floating. REAPER reported stopped → playing → stopped with Space on each focused window, and focus stayed on the selected window. ReaEQ's Parameter menu opened. The REAPER process used Dummy Audio and had no access to the host audio devices or sound servers.
+
+Next for issue #3 is to land the rule changes and the Quickshell HUD, then verify floating editors and Space transport in Ardour 9, Bitwig 6, and Studio One 7. Confirm the REAPER setup during a normal Studio install when a clean test host is available.
 
 ## Exact Next Step for the Next Session
 1. Land `omarchy-studio-base` (bundle + drop-ins + Hyprland rules) and `omarchy-studio-bench` (RTL/`cyclictest`/soak harness) — check which conditional bundle plugins build on `aarch64` before promoting them from `optdepends` to `depends`.
